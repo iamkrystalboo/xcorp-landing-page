@@ -1,0 +1,525 @@
+@import "tailwindcss";
+
+/* ═════════════════════════════════════════════════════
+   Design System — XCorp.app
+   Spacing · Breathing Room · Visual Hierarchy
+   ═════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Color Tokens ───────────────────────────────────── */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F7F8FA;
+  --bg-dark: #0F172A;
+  --bg-card: #FFFFFF;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+
+  --text-on-dark: #F1F5F9;
+  --text-muted-on-dark: #94A3B8;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-light: #EFF6FF;
+  --accent-muted: rgba(37, 99, 235, 0.08);
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --purple: #7C3AED;
+  --purple-light: #F5F3FF;
+
+  /* ── Section vertical rhythm ────────────────────────── */
+  --section-padding-xl: 120px;  /* hero */
+  --section-padding-lg: 96px;   /* standard sections */
+  --section-padding-md: 64px;   /* utility sections */
+  --section-padding-sm: 48px;   /* tight sections */
+
+  /* ── Content gaps ───────────────────────────────────── */
+  --gap-eyebrow-to-headline: 12px;
+  --gap-headline-to-subhead: 16px;
+  --gap-subhead-to-content: 56px;
+  --gap-between-cards: 24px;
+  --gap-card-internal: 20px;
+  --gap-cta-to-microcopy: 16px;
+
+  /* ── Card padding ───────────────────────────────────── */
+  --card-padding: 32px 28px;
+  --card-padding-sm: 24px 20px;
+
+  /* ── Container ──────────────────────────────────────── */
+  --container-max: 1200px;
+  --container-padding: 0 24px;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-dark: #0A0F1E;
+  --bg-card: #1E293B;
+  --border: #334155;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --accent-light: rgba(37, 99, 235, 0.15);
+  --accent-muted: rgba(37, 99, 235, 0.1);
+  --purple-light: rgba(124, 58, 237, 0.15);
+}
+
+/* ═════════════════════════════════════════════════════
+   Reset & Base
+   — Uses Tailwind preflight for reset; no extra universal selector needed
+   ═════════════════════════════════════════════════════ */
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;            /* was ~1.4, increased for readability */
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+}
+
+p {
+  max-width: 60ch;              /* never exceed 60 characters wide */
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ═════════════════════════════════════════════════════
+   Container
+   ═════════════════════════════════════════════════════ */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+@media (min-width: 768px) {
+  .container { padding: 0 48px; }
+}
+@media (min-width: 1280px) {
+  .container { padding: 0 64px; }
+}
+
+/* ═════════════════════════════════════════════════════
+   Typography Scale
+   ═════════════════════════════════════════════════════ */
+
+/* Display — Hero headlines only */
+.text-display {
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* H1 — Section headlines */
+.text-h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+/* H2 — Card titles, sub-section headlines */
+.text-h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+/* H3 — Card labels */
+.text-h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+/* Body large — Subheads, section descriptions */
+.text-body-lg {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* Body — Default prose, card descriptions */
+.text-body {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* Small — Microcopy, badges, labels */
+.text-sm {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Eyebrow — Section labels above headlines */
+.text-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ═════════════════════════════════════════════════════
+   Section System
+   ═════════════════════════════════════════════════════ */
+
+.section {
+  padding: var(--section-padding-lg) 0;
+}
+
+.section--hero {
+  padding: var(--section-padding-xl) 0 var(--section-padding-lg);
+}
+
+.section--sm {
+  padding: var(--section-padding-md) 0;
+}
+
+.section--xs {
+  padding: var(--section-padding-sm) 0;
+}
+
+/* Section background alternation */
+.section-bg-white { background: var(--bg-primary); }
+.section-bg-gray { background: var(--bg-secondary); }
+.section-bg-dark { background: var(--bg-dark); color: var(--text-on-dark); }
+.section-bg-accent { background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%); color: white; }
+
+/* Section header spacing */
+.section-center { text-align: center; }
+
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: var(--gap-eyebrow-to-headline);
+}
+
+.section-headline {
+  margin-bottom: var(--gap-headline-to-subhead);
+}
+
+.section-subhead {
+  max-width: 52ch;
+  margin-bottom: var(--gap-subhead-to-content);
+  line-height: 1.8;
+}
+
+.section-subhead-center {
+  max-width: 52ch;
+  margin: 0 auto var(--gap-subhead-to-content);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.section-description {
+  max-width: 52ch;
+  line-height: 1.8;
+}
+
+/* ═════════════════════════════════════════════════════
+   Card System
+   ═════════════════════════════════════════════════════ */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: var(--card-padding);
+  transition: all 200ms ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+}
+
+.card-hover {
+  transition: all 200ms ease;
+}
+.card-hover:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.card-description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Grid layouts */
+.card-grid {
+  display: grid;
+  gap: var(--gap-between-cards);
+}
+
+.card-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.card-grid-auto { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+/* Persona card — distinct from feature cards */
+.persona-card {
+  background: var(--accent-light);
+  border: 2px solid transparent;
+  border-radius: 20px;
+  padding: 36px 32px;
+  transition: all 200ms ease;
+}
+.persona-card:hover {
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.1);
+}
+
+/* Featured pricing card (blue filled) */
+.pricing-card-featured {
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  padding: 36px 32px;
+  color: white;
+}
+.pricing-card-featured h3,
+.pricing-card-featured .text-h3 { color: white; }
+.pricing-card-featured p { color: rgba(255,255,255,0.85); }
+.pricing-card-featured .text-sm { color: rgba(255,255,255,0.7); }
+
+/* ═════════════════════════════════════════════════════
+   Buttons
+   ═════════════════════════════════════════════════════ */
+
+.btn-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 28px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 200ms ease;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  color: var(--text-primary);
+  background: transparent;
+  cursor: pointer;
+  transition: all 200ms ease;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 200ms ease;
+  text-decoration: none;
+}
+.btn-ghost:hover {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* Buttons on dark/accent backgrounds */
+.section-bg-dark .btn-primary,
+.section-bg-accent .btn-primary {
+  background: white;
+  color: var(--accent);
+}
+.section-bg-dark .btn-primary:hover,
+.section-bg-accent .btn-primary:hover {
+  background: #f3f4f6;
+}
+
+.section-bg-dark .btn-secondary,
+.section-bg-accent .btn-secondary {
+  border-color: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.9);
+}
+.section-bg-dark .btn-secondary:hover,
+.section-bg-accent .btn-secondary:hover {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.1);
+}
+
+/* ═════════════════════════════════════════════════════
+   Section Badge
+   ═════════════════════════════════════════════════════ */
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 14px;
+  border-radius: 100px;
+  background: var(--accent-light);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+/* ═════════════════════════════════════════════════════
+   Focus & Accessibility
+   ═════════════════════════════════════════════════════ */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Role badge for persona cards */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 20px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  align-self: flex-start;
+  line-height: 1.3;
+}
+
+/* ═════════════════════════════════════════════════════
+   Form Input Styles
+   ═════════════════════════════════════════════════════ */
+
+.input-field:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.input-field:hover:not(:focus) {
+  border-color: var(--border-strong);
+}
+
+.size-option:has(:checked) {
+  background: var(--accent-light);
+  border-color: var(--accent) !important;
+}
+
+/* ═════════════════════════════════════════════════════
+   Mobile Adjustments
+   ═════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .section { padding: 64px 0; }
+  .section--hero { padding: 80px 0 64px; }
+
+  .text-display { font-size: 36px; }
+  .text-h1 { font-size: 28px; }
+
+  .card-grid-2,
+  .card-grid-3,
+  .card-grid-4,
+  .card-grid-auto {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card { padding: 24px 20px; }
+
+  .section-subhead,
+  .section-subhead-center,
+  .section-description {
+    max-width: none;
+  }
+
+  p { max-width: none; }
+
+  .hero-layout {
+    flex-direction: column;
+  }
+  .hero-mockup {
+    margin-top: 40px;
+    transform: none !important;
+  }
+
+  .btn-row {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btn-row .btn-primary,
+  .btn-row .btn-secondary {
+    width: 100%;
+  }
+}

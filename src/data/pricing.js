@@ -1,0 +1,61 @@
+export const pricingPlans = [
+  {
+    id: 'basic',
+    name: 'Basic Ops',
+    price: { monthly: 5, annual: 4 },
+    description: 'OKR + Task Management + HR',
+    features: [
+      'OKR/KPI tracking',
+      'Task & project management',
+      'HR & People Ops',
+      'Up to 50 users',
+      'Email support',
+    ],
+    cta: 'Start Free Trial',
+    ctaLink: '/signup',
+  },
+  {
+    id: 'full',
+    name: 'Full Ops',
+    price: { monthly: 12, annual: 9.50 },
+    description: 'Everything in Basic + Automation + AI',
+    featured: true,
+    badge: 'Most Popular',
+    features: [
+      'Everything in Basic Ops',
+      'Automation Workflow',
+      'AI Assistant',
+      'Advanced reports & analytics',
+      'API access',
+      'Up to 200 users',
+      'Priority email & chat support',
+    ],
+    cta: 'Start Free Trial',
+    ctaLink: '/signup',
+  },
+  {
+    id: 'advanced',
+    name: 'Advanced Ops',
+    price: { monthly: null, annual: null },
+    description: 'Full Ops + Priority support + SSO',
+    features: [
+      'Everything in Full Ops',
+      'Priority Support (SLA)',
+      'SSO / SAML',
+      'Custom integrations',
+      'Dedicated CSM',
+      'Unlimited users',
+      '99.9% uptime SLA',
+    ],
+    cta: 'Contact Sales',
+    ctaLink: '/contact-sales',
+  },
+];
+
+export const moduleAddons = [
+  { name: 'Goals & OKR', price: 2 },
+  { name: 'Project Management', price: 3 },
+  { name: 'Automation Workflow', price: 4 },
+  { name: 'HR & People Ops', price: 3 },
+  { name: 'AI Assistant', price: 5 },
+];
